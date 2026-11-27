@@ -1,21 +1,10 @@
 /* ===== Variáveis ===== */
 :root {
-  header {
-    position: relative;
-    z-index: 10;
-  }
-
-  h1,
-  h2 {
-    color: #7b8cde
-  }
-
   --cor-texto: #000;
   --cor-fundo: #fff8e9;
 
   --cor-cinza-claro: #7b8cde;
-  --fonte: 'Poppins',
-  sans-serif;
+  --fonte: 'Poppins', sans-serif;
   --largura-max: 1100px;
   --espaco: 24px;
 }
@@ -38,8 +27,6 @@ body {
 img {
   display: block;
   max-width: 100%;
-  background: var(--cor-cinza);
-  /* cinza até a imagem ser inserida */
   object-fit: cover;
 }
 
@@ -54,6 +41,20 @@ a {
   color: inherit;
 }
 
+main {
+  text-align: justify;
+}
+
+main h1,
+main h2,
+main h3 {
+  text-align: left;
+}
+
+main p {
+  text-align: justify;
+}
+
 .container {
   width: 100%;
   max-width: var(--largura-max);
@@ -62,17 +63,19 @@ a {
 }
 
 .secao {
-  padding: 50px;
-  padding-top: 300px;
+  padding: clamp(40px, 7vw, 88px) 0;
 }
 
 /* ===== Cabeçalho ===== */
 .cabecalho {
+  position: relative;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 48px;
-  padding: 25px var(--espaco);
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  padding: 16px var(--espaco);
   background: var(--cor-cinza-claro);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
@@ -80,10 +83,13 @@ a {
 .cabecalho__logo img {
   width: 100px;
   height: 50px;
+  object-fit: contain;
 }
 
 .menu {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 40px;
 }
 
@@ -100,22 +106,25 @@ a {
 
 /* ===== Rodapé ===== */
 .rodape {
-  height: 280px;
+  min-height: 180px;
   background: var(--cor-cinza-claro);
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
   justify-content: center;
-  align-content: center;
-  justify-items: center;
+  padding: 24px;
   color: #4a5484;
   box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.25);
+  text-align: center;
 }
 
 /* ===== Carrossel ===== */
 .carrossel {
   position: relative;
-  width: 90%;
+  width: calc(100% - 48px);
   max-width: 1200px;
-  margin: 40px auto;
+  margin: clamp(32px, 6vw, 64px) auto;
 }
 
 .carrossel__faixa {
@@ -131,7 +140,9 @@ a {
 
 .carrossel__faixa img {
   flex: 0 0 100%;
-  height: 600px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   scroll-snap-align: start;
   border-radius: 20px;
   /* Opcional: deixa visualmente mais leve */
@@ -153,11 +164,11 @@ a {
 }
 
 .carrossel__botao--anterior {
-  left: 20px;
+  left: 12px;
 }
 
 .carrossel__botao--proximo {
-  right: 20px;
+  right: 12px;
 }
 
 /* ===== Hero com imagem de fundo (Home) ===== */
@@ -165,16 +176,17 @@ a {
   position: relative;
   display: flex;
   align-items: flex-end;
-  padding-top: 26%;
-  min-height: 320px;
+  min-height: clamp(320px, 48vw, 545px);
   color: #fff;
+  overflow: hidden;
 }
 
 .hero__imagem {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 545px;
+  height: 100%;
+  object-fit: cover;
 }
 
 .footer_logo {
@@ -194,7 +206,10 @@ a {
 .hero__conteudo {
   position: relative;
   z-index: 1;
-  padding-bottom: 40px;
+  padding-top: 48px;
+  padding-bottom: clamp(32px, 6vw, 56px);
+  padding-right: 16px;
+  padding-left: 16px;
 }
 
 .hero__titulo {
@@ -210,55 +225,71 @@ a {
 }
 
 /* ===== Hero com círculo (Sobre Nós e Contato) ===== */
+.hero-circulo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(440px, 50vw, 600px);
+  padding: 48px 0;
+  overflow: hidden;
+}
+
+.hero-circulo .container {
+  position: relative;
+  z-index: 1;
+}
 
 .hero-circulo__conteudo {
   position: relative;
   z-index: 1;
-  max-width: 500px;
-  padding-top: 400px;
-  font-size: 40px;
+  max-width: 52%;
+  padding: 24px;
 }
 
 .hero-circulo__titulo {
   font-size: 60px;
   font-weight: 600;
-  margin: auto;
+    color: var(--cor-cinza-claro)
+
 }
 
 .hero-circulo__texto {
   margin-top: 12px;
-  font-size: 20px;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
 }
 
 .hero-circulo__imagem {
   position: absolute;
-  top: 200px;
-  right: 80px;
-  width: 400px;
-  height: 400px;
+  top: 50%;
+  right: max(24px, calc((100vw - var(--largura-max)) / 2));
+  width: clamp(280px, 42vw, 500px);
+  aspect-ratio: 1;
+  height: auto;
   object-fit: cover;
   border-radius: 50%;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transform: translateY(-50%);
 }
 
 /* ===== Bloco imagem + texto ===== */
 .bloco {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: 40px;
-  margin-bottom: 100px;
+  gap: clamp(24px, 5vw, 64px);
 }
 
 .bloco__imagem {
-  width: 520px;
-  height: 520px;
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .bloco__titulo {
-  font-size: 40px;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 600;
+    color: var(--cor-cinza-claro)
 
 }
 
@@ -281,7 +312,7 @@ a {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 300px 20px;
+  padding: clamp(48px, 8vw, 100px) 24px;
   /* Dá respiro em cima, embaixo e nas laterais no celular */
 }
 
@@ -289,50 +320,47 @@ a {
 .historia-card {
   background-color: #F2B5CE;
   /* Cor de destaque suave (ajuste para a paleta da Mellito) */
-  max-width: 1400px;
+  max-width: 1100px;
   /* Limita a largura para linhas mais curtas e confortáveis */
   width: 100%;
-  padding: 200px 48px;
+  padding: clamp(32px, 7vw, 80px) clamp(24px, 6vw, 72px);
   /* Espaço interno entre a borda do quadrado e o texto */
   border-radius: 16px;
   /* Deixa os cantos levemente arredondados (use 0px se quiser reto) */
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
   /* Sombra bem sutil para dar profundidade */
   display: flex;
-  flex-direction: center;
+  flex-direction: column;
   justify-content: center;
 }
 
 /* Melhorando a leitura do texto em si */
 .historia-card p {
-  font-size: 20px;
+  font-size: clamp(1rem, 2vw, 1.25rem);
   /* Tamanho confortável (~18px) */
   line-height: 1.7;
   /* Aumenta o espaçamento entre as linhas para o texto respirar */
   color: #e01f70;
   margin: 0;
   /* Remove margens padrão que podem desalinhar o padding */
-  text-align: center;
-  /* Alinhamento à esquerda facilita a leitura (evite justificado) */
 }
 
 
 .pilares {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
   background-color: #B8FFD9;
-  padding: 140px 140px;
+  padding: clamp(24px, 5vw, 64px);
   border-radius: 16px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-  margin-top: -80px;
-  margin-bottom: 100px;
 }
 
 .pilar__titulo {
   margin-bottom: 12px;
   font-size: 1.125rem;
   font-weight: 600;
+  color: var(--cor-cinza-claro);
   text-align: center;
 }
 
@@ -345,15 +373,21 @@ a {
 /* ===== Produtos ===== */
 .secao__titulo {
   margin-bottom: 16px;
-  font-size: 25px;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
   font-weight: 600;
-  margin-top: -120px;
+    color: var(--cor-cinza-claro)
+
 }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 30px;
+}
+
+.card {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 20px);
 }
 
 .card__imagem {
@@ -380,15 +414,15 @@ a {
 
 .produto {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: 32px;
-  margin-bottom: 40px;
+  gap: clamp(24px, 5vw, 48px);
+  margin-bottom: 48px;
 }
 
 .produto__imagem {
   width: 100%;
-  height: 260px;
+  height: clamp(220px, 32vw, 360px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
 }
 
@@ -403,9 +437,8 @@ a {
   font-weight: 600;
 }
 
-/* Produtos ímpares: imagem à esquerda, texto à direita */
-.produto:nth-of-type(odd) .produto__info {
-  text-align: right;
+.produto__info {
+  padding: clamp(16px, 2.5vw, 24px);
 }
 
 /* Produtos pares: texto à esquerda, imagem à direita */
@@ -416,7 +449,7 @@ a {
 /* ===== Contato ===== */
 .contato {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 48px;
   align-items: start;
 }
@@ -426,7 +459,7 @@ a {
   flex-direction: column;
   gap: 12px;
   margin: 0;
-  padding: 0;
+  padding: clamp(12px, 2vw, 20px);
   list-style: none;
 }
 
@@ -447,20 +480,26 @@ a {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 360px;
+  width: 100%;
+  max-width: 440px;
+  padding: clamp(12px, 2vw, 20px);
 }
 
 .formulario__titulo {
   font-size: 0.875rem;
+    color: var(--cor-cinza-claro)
+
 }
 
 .formulario__campo {
   padding: 6px 8px;
-  border: 1px solid var(#e01f70);
+  border: 1px solid #e01f70;
   border-radius: 2px;
   background: #FFAB87;
   font: inherit;
   font-size: 0.8125rem;
+  min-width: 0;
+  text-align: justify;
 }
 
 .formulario__campo--mensagem {
@@ -478,46 +517,115 @@ a {
   cursor: pointer;
 }
 
-.hero-circulo__imagem {
-  width: 650px;
-  height: 650px;
-  object-fit: cover;
-}
-
 /* ===== Responsivo ===== */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .cabecalho {
-    gap: 16px;
+    gap: 16px 32px;
   }
 
   .menu {
-    gap: 16px;
+    gap: 12px 24px;
+  }
+
+  .pilares {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .container {
+    width: calc(100% - 32px);
+    padding: 0;
+  }
+
+  .cabecalho {
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .menu {
+    gap: 10px 20px;
+  }
+
+  .hero {
+    min-height: 380px;
+  }
+
+  .hero__conteudo {
+    padding: 48px 16px 32px;
+  }
+
+  .hero-circulo {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 32px 0 40px;
+  }
+
+  .hero-circulo__conteudo {
+    max-width: none;
+    padding: 16px;
+  }
+
+  .hero-circulo__imagem {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(72vw, 340px);
+    height: auto;
+    margin: 24px auto 0;
+    transform: none;
   }
 
   .bloco,
   .produto,
-  .contato,
-  .pilares {
-    grid-template-columns: 1fr;
-  }
-
-  .bloco--direita,
-  .produto:nth-of-type(odd) .produto__info {
-    text-align: left;
+  .contato {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .produto:nth-of-type(even) .produto__imagem {
     order: 0;
   }
 
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
+  .bloco__imagem {
+    max-height: 440px;
+    object-fit: cover;
   }
 
-  .hero-circulo__imagem {
-    width: 600px;
-    height: 600px;
-    top: -80px;
-    right: -100px;
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pilares {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px;
+  }
+
+  .contato__item {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .menu {
+    column-gap: 14px;
+  }
+
+  .menu__link {
+    font-size: 0.8125rem;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .secao-historia {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .carrossel {
+    width: calc(100% - 32px);
   }
 }
